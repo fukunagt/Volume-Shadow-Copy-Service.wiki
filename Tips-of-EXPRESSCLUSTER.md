@@ -18,3 +18,8 @@ C:\> clprsc -n fip
   
 
 ```
+
+And I have uploaded some sample script. 
+
+https://github.com/fukunagt/EXRESSCLUSTER/blob/master/script/checkgrpsrv.bat
+https://github.com/fukunagt/EXRESSCLUSTER/blob/master/script/checkrscsrv.bat
