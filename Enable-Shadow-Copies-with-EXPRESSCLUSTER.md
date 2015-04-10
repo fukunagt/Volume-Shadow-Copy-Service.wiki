@@ -1,0 +1,152 @@
+## Index
+* [Disclaimer](#disclaimer)
+* [About This Page](#about-this-page)
+* [Evaluation Environment](#evaluation-environment)
+* [Prerequisites for EXPRESSCLUSTER X](#prerequisites-for-expresscluster-x)
+* [Install EXPRESSCLUSTER](#install-expresscluster)
+* [Create a Cluster](#create-a-cluster)
+  * [Save Data and Snapshots on the Same Volume](#save-data-and-snapshots-on-the-same-volume) 
+  * [Save Data and Snapshots on Different Volumes](#save-data-and-snapshots-on-different-volumes) 
+* [Add a Volume Shadow Copy Storage](#add-a-volume-shadow-copy-storage)
+* [Edit the Script Resource to Take Over Snapshots](#edit-the-script-resource-to-take-over-snapshots)
+* [Failover Test](#failover-test)
+
+## Disclaimer
+**The information in this site is "AS IS" with no warranties, and confers no rights.**
+
+## About This Page
+This page describes how to enable shadow copies with EXPRESSCLUSTER X.
+
+## Evaluation Environment
+```
++--------------------------+
+| Active Directory         |
+| - Windows Server 2012 R2 |
++--------------------------+
+ |
+ |  +--------------------------+
+ +--| Cluster Node #1          |
+ |  | - Windows Server 2012 R2 |
+ |  | - EXPRESSCLUSTER X 3.2   |
+ |  +--------------------------+
+ |
+ |  +--------------------------+
+ +--| Cluster Node #2          |
+ |  | - Windows Server 2012 R2 |
+ |  | - EXPRESSCLUSTER X 3.2   |
+ |  +--------------------------+
+ |
+ |  +--------------------------+
+ +--| Client Machine           |
+    | - Windows Server 2012 R2 |
+    +--------------------------+
+```
+
+## Prerequisites for EXPRESSCLUSTER X
+If you use **Mirror Disk Resource** or **Hybrid Disk Resource**, you have to install **EXPRESSCLUSTER X 2.1 or later**. For more information, please visit [NEC website](http://www.nec.com/en/global/prod/expresscluster/en/support/manuals.html?) and refer to **Getting Started Guide** and **Installation and Configuration Guide**.
+
+|Resource                      |Supported Version            |
+|:-----------------------------|:----------------------------|
+|Disk Resource (sd)            |EXPRESSCLUSTER X 1.0 or later|
+|Mirror Disk Resource (md)     |EXPRESSCLUSTER X 2.1 or later|
+|Hybrid Disk Resource (hd)     |EXPRESSCLUSTER X 2.1 or later|
+
+## Install EXPRESSCLUSTER
+1. Install EXPRESSCLUSTER on both the primary and secondary node following **Installation and Configuration Guide**.
+1. Register the licenses.
+1. Restart both nodes.
+
+## Create a Cluster
+Here is a sample configuration using a mirror disk resource. You can also use a disk resource and hybrid disk resource using the following steps.
+
+### Save data and snapshots on the same volume
+1. Setup a failover group.
+1. Add a script resource.
+   1. Right click the failover group and click **Add Resource**.
+   1. Select **script resource** for **Type** and set a resource name (ex. script-vss1) for **Name**. Then, click **Next**.
+   1. Uncheck the box of **Follow the default dependency** and click **Next**.
+   1. Check **Retry Count** or **Failover Threshold** and click **Next**.
+   1. Click **Finish**.
+1. Add a mirror disk resource.
+   1. Right click the failover group and click **Add Resource**.
+   1. Select **mirror disk resource** for **Type** and set a resource name (ex. md1) for **Name**. Then, click **Next**.
+   1. Uncheck the box of **Follow the default dependency**. Then, select the script resource (ex. script-vss1) and click **Add**. After that, click **Next**.
+   1. Check **Retry Count** or **Failover Threshold** and click **Next**.
+   1. Set a data partition (ex. M: drive) and a cluster partition and click **Finish**.
+1. Add other resources if you need.
+
+|Depth|Resource                                   |Name       |Remarks |
+|:----|:------------------------------------------|:----------|:-------|
+|0    |Script resource                            |script-vss1|NULL    |
+|1    |Mirror disk resource for data and snapshots|md1        |M: drive|
+
+### Save data and snapshots on different volumes
+1. Setup a failover group.
+1. Add a script resource.
+   1. Right click the failover group and click **Add Resource**.
+   1. Select **script resource** for **Type** and set a resource name (ex. script-vss1) for **Name**. Then, click **Next**.
+   1. Uncheck the box of **Follow the default dependency** and click **Next**.
+   1. Check **Retry Count** or **Failover Threshold** and click **Next**.
+   1. Click **Finish**.
+1. Add a mirror disk resource to save snapshots.
+   1. Right click the failover group and click **Add Resource**.
+   1. Select **mirror disk resource** for **Type** and set a resource name (ex. md-vss1) for **Name**. Then, click **Next**.
+   1. Uncheck the box of **Follow the default dependency**. Then, select the script resource (ex. script-vss1) and click **Add**. After that, click **Next**.
+   1. Check **Retry Count** or **Failover Threshold** and click **Next**.
+   1. Set a data partition (ex. M: drive) and a cluster partition and click **Finish**.
+1. Add a mirror disk resource to save data.
+   1. Right click the failover group and click **Add Resource**.
+   1. Select **mirror disk resource** for **Type** and set a resource name (ex. md-data1) for **Name**. Then, click **Next**.
+   1. Uncheck the box of **Follow the default dependency**. Then, select the mirror disk resource to save snapshots (ex. md-vss1) and click **Add**. After that, click **Next**.
+   1. Check **Retry Count** or **Failover Threshold** and click **Next**.
+   1. Set a data partition (ex. N: drive) and a cluster partition and click **Finish**.
+1. Add other resources if you need.
+
+|Depth|Resource                          |Name       |Remarks |
+|:----|:---------------------------------|:----------|:-------|
+|0    |Script resource                   |script-vss1|NULL    |
+|1    |Mirror disk resource for snapshots|md-vss1    |M: drive|
+|2    |Mirror disk resource for data     |md-data1   |N: drive|
+
+
+## Add a Volume Shadow Copy Storage
+1. Start the failover group on the primary server.
+1. Add a Volume Shadow Copy Storage using vssadmin command or GUI.
+1. Move the failover group to the secondary server.
+1. Add a Volume Shadow Copy Storage using vssadmin command or GUI, again.
+
+Ex. Save data and snapshots on the same volume (M: drive)
+```bat
+C:\> vssadmin add shadowstorage /For=M: /On=M: /MaxSize=UNBOUNDED
+```
+
+Ex. Save data and snapshots on different volumes (M: and N: drive)
+```bat
+C:\> vssadmin add shadowstorage /For=N: /On=M: /MaxSize=UNBOUNDED
+```
+
+## Edit the Script Resource to Take Over Snapshots
+1. Right click the script resource (ex. script-vss1) and click **Properties**.
+1. Click **Details** tab.
+1. Select **stop.bat** and **Edit** button.
+1. Add following lines on the bottom of the script.
+
+Ex. Save data and snapshots on the same volume (M: drive)
+```bat
+mountvol M: /P
+```
+
+Ex. Save data and snapshots on different volumes (M: and N: drive)
+```bat
+mountvol N: /P
+mountvol M: /P
+```
+
+## Failover Test
+1. Start the failover group on the primary server.
+1. Update some files and take a snapshot.
+1. Move the failover group to the secondary server.
+1. Check if the snapshot you took on the primary server is available.
+1. Update some files and take a snapshot, again.
+1. Shutdown the secondary server.
+1. Check if the snapshot you took on the secondary server is available.
