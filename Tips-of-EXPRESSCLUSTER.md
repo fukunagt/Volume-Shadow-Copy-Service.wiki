@@ -53,6 +53,8 @@ C:\ clpmonctrl -v
 Command succeeded.
 ```
 
+Also, you can specify a monitor resource name with **-m** option. 
+
 ```bat
 C:\ clpmonctrl -v -m mdw1
 ----------------------------------------------------------------------
