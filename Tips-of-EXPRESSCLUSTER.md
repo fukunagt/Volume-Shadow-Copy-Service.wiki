@@ -23,3 +23,44 @@ And I have uploaded some sample script to check if a failover group or resource 
 
 https://github.com/fukunagt/EXRESSCLUSTER/blob/master/script/checkgrpsrv.bat
 https://github.com/fukunagt/EXRESSCLUSTER/blob/master/script/checkrscsrv.bat
+
+## Check the current recovery action counter of monitor resource
+If you **clpmonctrl** command with **-v**, you can see the current recovery action counter.
+
+```bat
+C:\ clpmonctrl -v
+----------------------------------------------------------------------
+  Resource              : mdnw1
+    Script Count        : 0/0
+    Restart Count       : 0/0
+    Failover Count      : 0/0
+    FinalAction Count   : 0[No Operation]
+----------------------------------------------------------------------
+----------------------------------------------------------------------
+  Resource              : mdw1
+    Script Count        : 0/0
+    Restart Count       : 0/0
+    Failover Count      : 0/2
+    FinalAction Count   : 0[No Operation]
+----------------------------------------------------------------------
+----------------------------------------------------------------------
+  Resource              : userw
+    Script Count        : 0/0
+    Restart Count       : 0/0
+    Failover Count      : 0/0
+    FinalAction Count   : 0[No Operation]
+----------------------------------------------------------------------
+Command succeeded.
+```
+
+```bat
+C:\ clpmonctrl -v -m mdw1
+----------------------------------------------------------------------
+  Resource              : mdw1
+    Script Count        : 0/0
+    Restart Count       : 0/0
+    Failover Count      : 0/2
+    FinalAction Count   : 0[No Operation]
+----------------------------------------------------------------------
+Command succeeded.
+```
