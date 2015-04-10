@@ -1,5 +1,6 @@
 ## Index
 * [Check on which server a failover group or a resource is running](#check-on-which-server-a-failover-group-and-a-resource-is-running)
+* [Check the current recovery action counter of monitor resource](#check-the-current-recovery-action-counter-of-monitor-resource)
 
 ### Check on which server a failover group and a resource is running
 From EXPRESSCLUSTER X 3.0, **-n** option is available for **clpgrp** and **clprsc** command. If you type **clpgrp -n \<failover group name\>** or **clprsc -n \<resource name\>**, you can get **the server name** that runs the failover group or the resource.
