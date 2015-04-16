@@ -155,7 +155,7 @@ mountvol M: /P
 
 ## Appendix
 ### Notes 
-* If you save data and snapshots on different volumes, you may not get **Shadow Copy Volume** with **vssadmin** command.
+* If you save data and snapshots on different volumes, you may not get **Shadow Copy Volume** with **vssadmin** command. However, you can see it with GUI.
 
 ```
 Contents of shadow copy set ID: {a976aee3-ffcf-4902-82cd-ca93ad7aa380}
