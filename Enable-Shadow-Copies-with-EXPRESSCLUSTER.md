@@ -154,7 +154,10 @@ mountvol M: /P
 1. Check if the snapshot you took on the secondary server is available.
 
 ## Appendix
+
 ### Notes 
+FIXME
+<!---
 * If you save data and snapshots on different volumes, you may not get **Shadow Copy Volume** with **vssadmin** command. However, you can see it with GUI.
 
 ```
@@ -165,4 +168,4 @@ Contents of shadow copy set ID: {a976aee3-ffcf-4902-82cd-ca93ad7aa380}
          Shadow Copy Volume: \\?\GLOBALROOT\Device\HarddiskVolumeShadowCopy397
 :
 ```
-
+--->
