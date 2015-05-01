@@ -135,11 +135,19 @@ C:\> vssadmin add shadowstorage /For=N: /On=M: /MaxSize=UNBOUNDED
 
 Ex. Save data and snapshots on the same volume (M: drive)
 ```bat
+vssadmin list shadows
+armsleep 1
+vssadmin list shadows
+armsleep 1
 mountvol M: /P
 ```
 
 Ex. Save data and snapshots on different volumes (M: and N: drive)
 ```bat
+vssadmin list shadows
+armsleep 1
+vssadmin list shadows
+armsleep 1
 mountvol N: /P
 mountvol M: /P
 ```
