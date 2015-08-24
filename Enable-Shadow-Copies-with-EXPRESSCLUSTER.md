@@ -83,6 +83,8 @@ Here is a sample configuration using a mirror disk resource. You can also use a 
 |1    |Mirror disk resource for data and snapshots|md1        |M: drive|
 
 ### Save Data and Snapshots on Different Volumes
+** Need to fix the procedure. **
+
 1. Setup a failover group.
 1. Add a script resource.
    1. Right click the failover group and click **Add Resource**.
