@@ -61,7 +61,7 @@ If you use **Mirror Disk Resource** or **Hybrid Disk Resource**, you have to ins
 ## Create a Cluster
 Here is a sample configuration using a mirror disk resource. You can also use a disk resource and hybrid disk resource using the following steps.
 
-### Save data and snapshots on the same volume
+### Save Data and Snapshots on the Same Volume
 1. Setup a failover group.
 1. Add a script resource.
    1. Right click the failover group and click **Add Resource**.
@@ -82,7 +82,7 @@ Here is a sample configuration using a mirror disk resource. You can also use a 
 |0    |Script resource                            |script-vss1|NULL    |
 |1    |Mirror disk resource for data and snapshots|md1        |M: drive|
 
-### Save data and snapshots on different volumes
+### Save Data and Snapshots on Different Volumes
 1. Setup a failover group.
 1. Add a script resource.
    1. Right click the failover group and click **Add Resource**.
