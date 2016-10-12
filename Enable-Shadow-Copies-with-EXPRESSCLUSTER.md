@@ -3,7 +3,7 @@
 * [About This Page](#about-this-page)
 * [Evaluation Environment](#evaluation-environment)
 * [Prerequisites for EXPRESSCLUSTER X](#prerequisites-for-expresscluster-x)
-* [Install EXPRESSCLUSTER](#install-expresscluster)
+* [Install EXPRESSCLUSTER X](#install-expresscluster)
 * [Create a Cluster](#create-a-cluster)
   * [Save Data and Snapshots on the Same Volume](#save-data-and-snapshots-on-the-same-volume) 
   * [Save Data and Snapshots on Different Volumes](#save-data-and-snapshots-on-different-volumes) 
