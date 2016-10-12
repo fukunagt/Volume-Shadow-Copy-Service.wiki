@@ -83,8 +83,9 @@ Here is a sample configuration using a mirror disk resource. You can also use a 
 |1    |Mirror disk resource for data and snapshots|md1        |M: drive|
 
 ### Save Data and Snapshots on Different Volumes
+<!---
 **Need to fix the procedure. For detail, please refer to https://github.com/fukunagt/Volume-Shadow-Copy-Service/issues/1 .**
-
+-->
 1. Setup a failover group.
 1. Add a script resource.
    1. Right click the failover group and click **Add Resource**.
@@ -165,9 +166,9 @@ mountvol M: /P
 
 ## Appendix
 
+<!---
 ### Notes 
 FIXME
-<!---
 * If you save data and snapshots on different volumes, you may not get **Shadow Copy Volume** with **vssadmin** command. However, you can see it with GUI.
 
 ```
