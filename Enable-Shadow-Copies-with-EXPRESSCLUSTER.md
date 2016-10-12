@@ -10,8 +10,10 @@
 * [Add a Volume Shadow Copy Storage](#add-a-volume-shadow-copy-storage)
 * [Edit the Script Resource to Take Over Snapshots](#edit-the-script-resource-to-take-over-snapshots)
 * [Failover Test](#failover-test)
+<!---
 * [Appendix](#appendix)
   * [Notes](#notes)
+-->
 
 ## Disclaimer
 **The information in this site is "AS IS" with no warranties, and confers no rights.**
@@ -164,9 +166,8 @@ mountvol M: /P
 1. Shutdown the secondary server.
 1. Check if the snapshot you took on the secondary server is available.
 
-## Appendix
-
 <!---
+## Appendix
 ### Notes 
 FIXME
 * If you save data and snapshots on different volumes, you may not get **Shadow Copy Volume** with **vssadmin** command. However, you can see it with GUI.
