@@ -10,6 +10,7 @@
 * [Add a Volume Shadow Copy Storage](#add-a-volume-shadow-copy-storage)
 * [Edit the Script Resource to Take Over Snapshots](#edit-the-script-resource-to-take-over-snapshots)
 * [Failover Test](#failover-test)
+
 <!---
 * [Appendix](#appendix)
   * [Notes](#notes)
