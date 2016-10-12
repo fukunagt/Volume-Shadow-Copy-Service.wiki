@@ -17,7 +17,7 @@
 -->
 
 ## Disclaimer
-**The contents of this document are subject to change without notice.**
+**The contents of this document are subject to change without notice. The author assumes no esponsibility for technical or editorial mistakes in or omissions from this clustering procedure.**
 
 ## About This Page
 This page describes how to enable shadow copies with EXPRESSCLUSTER X.
