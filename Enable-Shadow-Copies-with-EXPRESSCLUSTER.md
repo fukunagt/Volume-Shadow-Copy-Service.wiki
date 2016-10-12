@@ -17,7 +17,7 @@
 -->
 
 ## Disclaimer
-**The information in this site is "AS IS" with no warranties, and confers no rights.**
+**The contents of this document are subject to change without notice.**
 
 ## About This Page
 This page describes how to enable shadow copies with EXPRESSCLUSTER X.
