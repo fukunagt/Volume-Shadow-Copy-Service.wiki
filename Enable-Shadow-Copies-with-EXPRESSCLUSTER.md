@@ -116,7 +116,7 @@ Here is a sample configuration using a mirror disk resource. You can also use a 
 |1    |Mirror disk resource for snapshots|md-vss1    |M: drive|
 |2    |Mirror disk resource for data     |md-data1   |N: drive|
 
-* ああああ <span style="color: red;"> 赤文字 </span> です
+* **WARNING:** If the only md-vss1 has been activated for **30 minutes**, Volume Shadow Copy histories will be deleted. In this configuration, the both md-vss1 and md-data1 should be running simultaneously.
 
 ## Add a Volume Shadow Copy Storage
 1. Start the failover group on the primary server.
