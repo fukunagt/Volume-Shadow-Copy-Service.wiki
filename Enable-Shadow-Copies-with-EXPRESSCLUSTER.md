@@ -119,9 +119,9 @@ Here is a sample configuration using a mirror disk resource. You can also use a 
 
 ## Add a Volume Shadow Copy Storage
 1. Start the failover group on the primary server.
-1. Add a Volume Shadow Copy Storage using vssadmin command or GUI.
+1. Add a Volume Shadow Copy Storage using GUI or vssadmin command. If you use vssadmin command, you need to add a schedule for Volume Shadow Copy manually.
 1. Move the failover group to the secondary server.
-1. Add a Volume Shadow Copy Storage using vssadmin command or GUI, again.
+1. Add a Volume Shadow Copy Storage using GUI or vssadmin command, again.
 
 Ex. Save data and snapshots on the same volume (M: drive)
 ```bat
