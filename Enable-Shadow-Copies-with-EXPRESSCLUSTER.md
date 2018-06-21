@@ -23,6 +23,15 @@
 This page describes how to enable shadow copies with EXPRESSCLUSTER X.
 
 ## Evaluation Environment
+The following version of OS and EXPRESSCLUSTER are evaluated.
+- OS
+  - Windows Server 2016 
+  - Windows Server 2012 R2
+- EXPRESSCLUSTER
+  -  EXPRESSCLUSTER X 4.0
+  -  EXPRESSCLUSTER X 3.3
+  -  EXPRESSCLUSTER X 3.2
+<!--
 ```
 +--------------------------+
 | Active Directory         |
@@ -46,7 +55,7 @@ This page describes how to enable shadow copies with EXPRESSCLUSTER X.
     | - Windows Server 2012 R2 |
     +--------------------------+
 ```
-
+-->
 ## Prerequisites for EXPRESSCLUSTER X
 If you use **Mirror Disk Resource** or **Hybrid Disk Resource**, you have to install **EXPRESSCLUSTER X 2.1 or later**. For more information, please visit [NEC website](http://www.nec.com/en/global/prod/expresscluster/en/support/manuals.html?) and refer to **Getting Started Guide** and **Installation and Configuration Guide**.
 
