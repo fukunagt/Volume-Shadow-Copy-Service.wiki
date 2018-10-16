@@ -1,5 +1,5 @@
-**This page will be migrated to the following site.**
-https://github.com/EXPRESSCLUSTER/Volume-Shadow-Copy-Service
+* **This page will be migrated to the following site.**
+  * https://github.com/EXPRESSCLUSTER/Volume-Shadow-Copy-Service
 
 ***
 
